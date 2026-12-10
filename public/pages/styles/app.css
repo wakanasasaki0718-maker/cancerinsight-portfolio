@@ -1,0 +1,795 @@
+/* Shared layout and components for every page that uses includes/header.php */
+@import url(palette.css);
+
+:root {
+    --primary-soft: #E3F0F4;
+    --accent-soft: #EFEAF8;
+    --grid: #E4E9EE;
+
+    /* impact levels for mutation chips */
+    --impact-high: #B42318;      --impact-high-bg: #FDECEA;
+    --impact-moderate: #9A5B00;  --impact-moderate-bg: #FBF1DC;
+    --impact-low: #22629C;       --impact-low-bg: #E3EFF9;
+    --impact-modifier: #5E6E7E;  --impact-modifier-bg: #ECEFF2;
+
+    /* status */
+    --success: #1E8A5A;          --success-bg: #E4F4EC;
+    --warning: #9A5B00;          --warning-bg: #FBF1DC;
+
+    /* one fixed colour per cancer type, used everywhere */
+    --cancer-breast: #2A78D6;
+    --cancer-brain: #EB6834;
+    --cancer-liver: #1BAF7A;
+    --cancer-prostate: #EDA100;
+    --cancer-blood: #E87BA4;
+    --cancer-pancreas: #008300;
+    --cancer-colorectal: #eb6834;
+    --cancer-melanoma: #1baf7a;
+    --cancer-glioma:#eda100;
+    --cancer-thyroid:#e87ba4;
+    --cancer-kidney: #008300;
+}
+
+/* App shell: header and side nav stay put; only <main> scrolls */
+html, body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text-body);
+    background-color: var(--background);
+}
+
+h1, h2, h3 {
+    margin: 0;
+    color: var(--text-heading);
+    text-wrap: balance;
+}
+
+h1 { font-size: 24px; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 16px; font-weight: 600; }
+h3 { font-size: 14px; font-weight: 600; }
+p  { margin: 0; }
+
+a { color: var(--primary); }
+a:hover { color: var(--primary-hover); }
+
+:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.skip-link {
+    position: absolute;
+    left: 12px;
+    top: -48px;
+    padding: 8px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    z-index: 10;
+}
+.skip-link:focus { top: 12px; }
+
+.mono { font-family: var(--font-mono); font-size: 13px; }
+.num  { font-variant-numeric: tabular-nums; }
+.muted { color: var(--text-muted); }
+
+/* ---------- top bar ---------- */
+
+.app-header {
+    height: 60px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-shrink: 0;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.app-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text-heading);
+    text-decoration: none;
+}
+
+.brand-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+}
+
+.app-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.role-pill {
+    font-size: 12px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+}
+
+.avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ---------- side navigation + main ---------- */
+
+.app-shell {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+}
+
+.app-nav {
+    width: 220px;
+    flex-shrink: 0;
+    padding: 20px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow-y: auto;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--text-body);
+    text-decoration: none;
+}
+
+.nav-link:hover {
+    background: var(--surface-alt);
+    color: var(--text-heading);
+}
+
+.nav-link.active {
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.nav-spacer { flex: 1; }
+
+.app-main {
+    /* relative: keeps absolutely positioned children (e.g. .visually-hidden headings) inside
+       this scrolling box. Without it they were placed against the whole page, made the page
+       taller than the window, and jumping to a #link after a filter scrolled the page itself:
+       the shell slid up and left an empty band at the bottom. */
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    overflow-y: auto;
+    padding: 28px 32px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.app-main > * {
+    width: 100%;
+    max-width: 1200px;
+}
+
+/* ---------- shared components ---------- */
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.page-header p {
+    margin-top: 4px;
+    color: var(--text-muted);
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    min-width: 0;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* label/value pairs */
+.details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px 20px;
+    margin: 0;
+}
+
+.details div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.details dt { font-size: 12.5px; color: var(--text-muted); }
+.details dd { margin: 0; font-weight: 500; color: var(--text-heading); overflow-wrap: anywhere; }
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 9px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 500;
+    white-space: nowrap;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--text-body);
+}
+
+.chip-success { background: var(--success-bg); border-color: transparent; color: var(--success); }
+
+.impact-high     { background: var(--impact-high-bg);     border-color: transparent; color: var(--impact-high); }
+.impact-moderate { background: var(--impact-moderate-bg); border-color: transparent; color: var(--impact-moderate); }
+.impact-low      { background: var(--impact-low-bg);      border-color: transparent; color: var(--impact-low); }
+.impact-modifier { background: var(--impact-modifier-bg); border-color: transparent; color: var(--impact-modifier); }
+
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+.dot-breast   { background: var(--cancer-breast); }
+.dot-brain    { background: var(--cancer-brain); }
+.dot-liver    { background: var(--cancer-liver); }
+.dot-prostate { background: var(--cancer-prostate); }
+.dot-blood    { background: var(--cancer-blood); }
+.dot-pancreas { background: var(--cancer-pancreas); }
+.dot-colorectal { background: var(--cancer-colorectal); }
+.dot-melanoma   { background: var(--cancer-melanoma); }
+.dot-glioma     { background: var(--cancer-glioma); }
+.dot-thyroid    { background: var(--cancer-thyroid); }
+.dot-kidney     { background: var(--cancer-kidney); }
+
+/* tables */
+/* relative: the .visually-hidden labels inside tables are absolutely positioned; without a
+   positioned box here they escape the scroll area and make the whole page scroll sideways
+   on phones. */
+.table-wrap { position: relative; overflow-x: auto; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th {
+    text-align: left;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--grid);
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover td { background: var(--surface-alt); }
+
+/* buttons: override palette.css's global button style where needed */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 38px;
+    padding: 0 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-heading);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn:hover { background: var(--surface-alt); color: var(--text-heading); }
+
+.btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--text-on-primary);
+}
+
+.btn-primary:hover { background: var(--primary-hover); color: var(--text-on-primary); }
+
+select, input, textarea {
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text-heading);
+}
+
+/* development-only notice */
+.placeholder-banner {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: var(--warning-bg);
+    color: var(--warning);
+    font-size: 14px;
+}
+
+.placeholder-banner p { color: var(--warning); }
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 900px) {
+    .grid-2 { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 760px) {
+    .app-header { padding: 0 16px; }
+    .user-name, .role-pill { display: none; }
+
+    .app-shell { flex-direction: column; }
+
+    .app-nav {
+        width: auto;
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 8px 12px;
+        flex-shrink: 0;
+        overflow-y: hidden;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-link { white-space: nowrap; }
+    .nav-spacer { display: none; }
+
+    .app-main { padding: 20px 16px 40px; }
+}
+
+/* ---------- shared by the dashboards ---------- */
+
+.small-text { font-size: 12.5px; }
+
+.chip-error { background: var(--impact-high-bg); border-color: transparent; color: var(--impact-high); }
+
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 14px;
+}
+
+.tile {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 16px 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.tile-value {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-heading);
+    font-variant-numeric: tabular-nums;
+}
+
+.tile-label { font-size: 13px; color: var(--text-muted); }
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.field label {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.field input,
+.field select {
+    height: 38px;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    min-width: 0;
+}
+
+.field input:focus,
+.field select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(14, 110, 140, 0.15);
+}
+
+.row-link {
+    font-weight: 500;
+    color: var(--text-heading);
+    text-decoration: none;
+}
+
+.row-link:hover { color: var(--primary); text-decoration: underline; }
+
+tbody tr.selected td { background: var(--accent-soft); }
+
+td.empty {
+    padding: 28px 12px;
+    text-align: center;
+    color: var(--text-muted);
+    white-space: normal;
+}
+
+.pager {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 12px;
+    font-size: 13px;
+}
+
+.pager-links { display: flex; gap: 8px; }
+.pager .btn { height: 34px; }
+
+/* ---------- shared by the researcher pages ---------- */
+
+/* Text for screen readers only, e.g. the header of a column of "Compare" links */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* "Doctors › Dr Chen" trail above a detail page's heading */
+.breadcrumb {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.breadcrumb a { color: var(--text-muted); }
+.breadcrumb a:hover { color: var(--primary); }
+
+/* Colour dot + cancer name on one line */
+.cancer-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* A whole stat tile that is a link: drop the link look, show it is clickable */
+.tile-link {
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.tile-link:hover,
+.tile-link:focus-visible {
+    border-color: var(--primary);
+    box-shadow: 0 1px 0 var(--primary);
+}
+
+/* Prediction status chips, one colour per workflow stage:
+   grey = not started, amber = waiting on a doctor, blue = in progress,
+   green = released. The text always names the status, so colour is never
+   the only signal. */
+.status-awaiting_diagnosis { background: var(--impact-modifier-bg); border-color: transparent; color: var(--impact-modifier); }
+.status-pending_review     { background: var(--warning-bg);         border-color: transparent; color: var(--warning); }
+.status-reviewed           { background: var(--impact-low-bg);      border-color: transparent; color: var(--impact-low); }
+.status-report_draft       { background: var(--surface);            border-color: var(--impact-low); color: var(--impact-low); }
+.status-released           { background: var(--success-bg);         border-color: transparent; color: var(--success); }
+
+/* How a doctor rated the model: agree = green, partly = amber, disagree = red.
+   Same rule: the chip text always says which. */
+.agreement-agree    { background: var(--success-bg);     border-color: transparent; color: var(--success); }
+.agreement-partly   { background: var(--warning-bg);     border-color: transparent; color: var(--warning); }
+.agreement-disagree { background: var(--impact-high-bg); border-color: transparent; color: var(--impact-high); }
+
+/* Where the visualisation teammate's charts are drawn. Until then the slot
+   holds a plain HTML fallback; min-height stops the card jumping in size
+   when the real chart replaces it. */
+.chart-slot {
+    min-height: 180px;
+}
+
+/* Sortable table headers: the header text is a link that sorts by that
+   column; the arrow shows the current direction (aria-sort on the <th>
+   tells screen readers the same thing). */
+.sort-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.sort-link:hover { color: var(--primary); }
+.sort-arrow { font-size: 11px; color: var(--primary); }
+
+/* "This doctor isn't available" and similar dead-end states */
+.not-available {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+/* Gene symbols are italic by convention (used by the dashboard and patient record) */
+.gene {
+    font-style: italic;
+    font-weight: 600;
+    color: var(--text-heading);
+}
+
+/* ---------- organ groups (researcher pages) ---------- */
+/* 33 TCGA cancer types can't each have a colour that people can tell apart, so
+   charts and dots colour by the 8 organ groups in includes/research.php, and the
+   cancer code is always printed beside the colour. The 8 hues are the dataviz
+   reference categorical palette, in its fixed order (largest group first). */
+:root {
+    --group-breast_gyn: #2a78d6;   /* blue */
+    --group-urinary:    #eb6834;   /* orange */
+    --group-digestive:  #1baf7a;   /* aqua */
+    --group-lung_hn:    #eda100;   /* yellow */
+    --group-endocrine:  #e87ba4;   /* magenta */
+    --group-brain:      #008300;   /* green */
+    --group-skin_eye:   #6250d6;   /* violet */
+    --group-blood:      #e34948;   /* red */
+    --group-other:      #5e6e7e;
+}
+
+.dot-group-breast_gyn, .seg-group-breast_gyn { background: var(--group-breast_gyn); }
+.dot-group-urinary,    .seg-group-urinary    { background: var(--group-urinary); }
+.dot-group-digestive,  .seg-group-digestive  { background: var(--group-digestive); }
+.dot-group-lung_hn,    .seg-group-lung_hn    { background: var(--group-lung_hn); }
+.dot-group-endocrine,  .seg-group-endocrine  { background: var(--group-endocrine); }
+.dot-group-brain,      .seg-group-brain      { background: var(--group-brain); }
+.dot-group-skin_eye,   .seg-group-skin_eye   { background: var(--group-skin_eye); }
+.dot-group-blood,      .seg-group-blood      { background: var(--group-blood); }
+.dot-group-other,      .seg-group-other      { background: var(--group-other); }
+
+/* Did the model's call match the recorded diagnosis: tick / cross (with hidden text) */
+.mark-yes { color: var(--success); font-weight: 700; }
+.mark-no  { color: var(--impact-high); font-weight: 700; }
+
+/* ---------- ratings: one colour per score, red (0) to green (5) ---------- */
+/* Ratings are stored 1-5; 0 is in the scale so a rounded average can't fall off it.
+   Each step has a solid fill (bars, chart marks) and a tint for chips; chips always
+   print the number, so colour is never the only signal. */
+:root {
+    /* fill (bars, chart marks)   text on the chip         chip background */
+    --rating-0: #C62828;  --rating-0-text: #9F1D1D;  --rating-0-bg: #FBE7E7;
+    --rating-1: #E8590C;  --rating-1-text: #A93C06;  --rating-1-bg: #FDECE1;
+    --rating-2: #F59F00;  --rating-2-text: #8F5300;  --rating-2-bg: #FEF2DA;
+    --rating-3: #CDB000;  --rating-3-text: #6E5E00;  --rating-3-bg: #FAF6D6;
+    --rating-4: #74B816;  --rating-4-text: #3F6E0B;  --rating-4-bg: #EEF7E0;
+    --rating-5: #2B8A3E;  --rating-5-text: #1D6630;  --rating-5-bg: #E2F3E6;
+}
+
+.rating-chip-0 { background: var(--rating-0-bg); border-color: transparent; color: var(--rating-0-text); }
+.rating-chip-1 { background: var(--rating-1-bg); border-color: transparent; color: var(--rating-1-text); }
+.rating-chip-2 { background: var(--rating-2-bg); border-color: transparent; color: var(--rating-2-text); }
+.rating-chip-3 { background: var(--rating-3-bg); border-color: transparent; color: var(--rating-3-text); }
+.rating-chip-4 { background: var(--rating-4-bg); border-color: transparent; color: var(--rating-4-text); }
+.rating-chip-5 { background: var(--rating-5-bg); border-color: transparent; color: var(--rating-5-text); }
+
+/* Ratings bar: one segment per rating, width = how many reviews gave it */
+.rating-bar {
+    display: flex;
+    gap: 2px;
+    overflow: hidden;
+}
+
+.rating-seg { display: block; height: 100%; }
+.rating-0 { background: var(--rating-0); }
+.rating-1 { background: var(--rating-1); }
+.rating-2 { background: var(--rating-2); }
+.rating-3 { background: var(--rating-3); }
+.rating-4 { background: var(--rating-4); }
+.rating-5 { background: var(--rating-5); }
+
+/* Comments in tables wrap instead of widening the table */
+.comment-cell {
+    white-space: normal;
+    min-width: 180px;
+    max-width: 280px;
+    color: var(--text-body);
+}
+
+/* ---------- diagnosis status chips (active / remission) ---------- */
+/* Distinct from the review-status chips (amber "Awaiting review", blue "Reviewed"). */
+.dx-active    { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
+.dx-remission { background: var(--success-bg);  border-color: transparent; color: var(--success); }
+
+/* ---------- mutation type chips: one colour per type ---------- */
+/* 16 MAF types, each with its own colour. Hues run warm to cool with severity
+   (high-impact types reds and pinks, moderate ambers and olives, silent blue,
+   non-coding teals, violets and greys), so the colour still hints at impact.
+   The type is always written on the chip, and its impact level is in the hover text. */
+.mt { border-color: transparent; color: var(--mt); background: color-mix(in srgb, var(--mt) 11%, white); }
+.mt-nonsense_mutation      { --mt: #B42318; }
+.mt-frame_shift_del        { --mt: #C4320A; }
+.mt-frame_shift_ins        { --mt: #A0410D; }
+.mt-splice_site            { --mt: #B0189A; }
+.mt-translation_start_site { --mt: #C4335F; }
+.mt-nonstop_mutation       { --mt: #7B2FBF; }
+.mt-missense_mutation      { --mt: #9A5B00; }
+.mt-in_frame_del           { --mt: #6F6500; }
+.mt-in_frame_ins           { --mt: #4D7C0F; }
+.mt-silent                 { --mt: #22629C; }
+.mt-5utr                   { --mt: #0E7490; }
+.mt-3utr                   { --mt: #107569; }
+.mt-5flank                 { --mt: #3E4784; }
+.mt-3flank                 { --mt: #5925DC; }
+.mt-intron                 { --mt: #5E6E7E; }
+.mt-rna                    { --mt: #7A5236; }
+.mt-other                  { --mt: #475467; }
+
+/* ---------- report-stage fills used by charts (match the status chips) ---------- */
+:root {
+    --status-pending-fill:  #E9A23B;   /* awaiting report */
+    --status-draft-fill:    #7FA7CF;   /* report draft */
+    --status-released-fill: #1E8A5A;   /* report released */
+    --primary-muted:        #8DB9C8;
+}
+
+/* ---------- charts drawn by js/research-charts.js ---------- */
+.viz { min-height: 0; display: flex; flex-direction: column; gap: 8px; overflow-x: auto; }   /* a chart too wide for a phone scrolls inside its card */
+.viz-svg { display: block; max-width: 100%; overflow: visible; }
+.viz-svg text { font-variant-numeric: tabular-nums; }
+.viz-hit, .viz-cell { cursor: default; }
+.viz-link .viz-hit, .viz-link .viz-cell { cursor: pointer; }
+.viz-link:focus { outline: none; }
+.viz-link:focus-visible .viz-hit,
+.viz-link:focus-visible .viz-cell { stroke: var(--primary); stroke-width: 2; }
+.viz-cell:hover { stroke: var(--text-heading); stroke-width: 1.5; }
+
+.viz-note, .viz-axis-note {
+    margin: 0;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+.viz-axis-note { font-weight: 500; color: var(--text-body); }
+
+.viz-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 12px;
+    color: var(--text-body);
+}
+.viz-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.viz-swatch { width: 12px; height: 12px; border-radius: 3px; background: var(--sw); }
+.viz-swatch-dash { height: 0; border-radius: 0; background: none; border-top: 2px dashed var(--sw); width: 16px; }
+
+.viz-ramp { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); }
+.viz-ramp-bar { width: 140px; height: 8px; border-radius: 4px; }
+
+.viz-toggle {
+    display: inline-flex;
+    align-self: flex-start;
+    padding: 2px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface-alt);
+}
+.viz-toggle button {
+    border: 0;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    background: transparent;
+    color: var(--text-body);
+    cursor: pointer;
+}
+.viz-toggle button:hover { background: var(--surface); }
+.viz-toggle button[aria-pressed="true"] {
+    background: var(--surface);
+    color: var(--text-heading);
+    box-shadow: 0 1px 2px rgba(15, 27, 42, 0.12);
+}
+.viz-toggle button:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+.viz-tip {
+    position: fixed;
+    z-index: 1000;
+    max-width: 280px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    box-shadow: 0 6px 20px rgba(15, 27, 42, 0.14);
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--text-body);
+    pointer-events: none;
+    font-variant-numeric: tabular-nums;
+}
+.viz-tip-title { font-weight: 600; color: var(--text-heading); }
+
+/* The original HTML version of each chart, kept one click away */
+.viz-table { margin-top: 8px; }
+.viz-table > summary {
+    width: fit-content;
+    font-size: 12px;
+    color: var(--primary);
+    cursor: pointer;
+}
+.viz-table[open] > summary { margin-bottom: 8px; }

@@ -1,0 +1,23 @@
+config/config.php
+uploads/
+.env
+__pycache__
+ml/TCGA_2000_matched_profiles/
+ml/__MACOSX/
+.DS_Store
+
+public/pages/template.html
+public/pages/styles/test.css
+
+
+# Generated database contents and raw training data (rebuild from the authorized dataset;
+# see database/README.md). Keep these large derived/data files out of Git history.
+database/generated/
+
+# Personal editor settings and database-client scratch files
+.vscode/
+*.session.sql
+
+# Submission draft (built for marking; not part of the repository)
+*.zip
+ml/data/
